@@ -80,7 +80,7 @@ $msg = ($_GET["msg"] ?? "");
       $srch_event_placeholder = "Search event...";
       require "include/card_box_diary.php";
       ?>
-
+<!-- <noscript> -->
       <!-- Category: Helth -->
       <?php
       $tag_id = "02";
@@ -136,7 +136,7 @@ $msg = ($_GET["msg"] ?? "");
       $srch_event_placeholder = "Search event...";
       require "include/card_box_diary.php";
       ?>
-
+<!-- </noscript> -->
       <div id="page-3" class="d-grid gap-2 d-md-flex justify-content-md-end">
         <a href="#page-2" class="btn btn-warning mb-0"><i class="bi bi-arrow-left"></i></a>
         <a href="#top" class="btn btn-warning mb-0"><i class="bi bi-chevron-double-up"></i></a>

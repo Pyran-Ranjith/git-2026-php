@@ -45,7 +45,7 @@
                 $params = [];
                 $types = '';
 
-                $event     = $_GET['event'] ?? '';;
+                $event     = $_GET['event'] ?? '';
                 $category_event     = $_GET['category_event'] ?? '';
 
                 if ($date_from !== '') {

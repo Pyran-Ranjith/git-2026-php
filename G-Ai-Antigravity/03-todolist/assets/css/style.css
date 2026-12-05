@@ -1,0 +1,75 @@
+/* =====================================================================
+   TaskFlow Custom Styles
+   ===================================================================== */
+
+:root {
+    --tf-primary: #0d6efd;
+    --tf-overdue-bg: #fff5f5;
+    --tf-overdue-border: #dc3545;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1e293b;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 60%, #084298 100%);
+    border-radius: 1rem;
+}
+
+.stat-card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    border-radius: 0.75rem;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(15, 23, 42, 0.08) !important;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    font-size: 1.35rem;
+}
+
+/* Overdue task visual highlight */
+.task-overdue {
+    background-color: var(--tf-overdue-bg) !important;
+    border-left: 4px solid var(--tf-overdue-border) !important;
+}
+
+tr.task-overdue > td {
+    background-color: var(--tf-overdue-bg) !important;
+}
+
+.task-done-title {
+    text-decoration: line-through;
+    color: #64748b;
+}
+
+/* Sticky footer links */
+.footer-link {
+    color: #adb5bd;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.footer-link:hover,
+.footer-link:focus {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.card {
+    border-radius: 0.75rem;
+}
+
+.toast-stack .toast {
+    max-width: 100%;
+}

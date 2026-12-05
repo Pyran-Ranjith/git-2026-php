@@ -1,0 +1,32 @@
+# =====================================================================
+# TaskFlow Apache Security Configuration
+# =====================================================================
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct HTTP access to internal directories
+    RewriteRule ^(includes|config|cron|vendor)/ - [F,L]
+
+    # Block direct HTTP access to sensitive dotfiles and project metadata
+    RewriteRule ^(\.env|\.env\.example|\.htaccess|schema\.sql|README\.md|README-My\.md)$ - [F,L]
+</IfModule>
+
+# Fallback protection if mod_rewrite is disabled
+<FilesMatch "^(\.env(\..*)?|schema\.sql|README\.md|README-My\.md|composer\.(json|lock))$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
